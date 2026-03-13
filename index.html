@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copper Penny Timepieces | Living Metal Watches</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bronze: #cd7f32;
+            --bronze-dark: #8b5a2b;
+            --bronze-light: #e6b17e;
+            --bg-dark: #0a0a0a;
+            --bg-light: #1a1a1a;
+            --text-light: #e0e0e0;
+            --text-muted: #b0b0b0;
+            --border: #333;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg-light);
+            padding: 1rem 5%;
+            border-bottom: 3px solid var(--bronze);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--bronze);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--bronze);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--bronze);
+            color: #000;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+            min-height: 80vh;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--bronze);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: var(--bronze-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(205, 127, 50, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--bronze);
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            background: var(--bronze);
+            color: #000;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-light);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--bronze);
+            box-shadow: 0 10px 20px rgba(205, 127, 50, 0.2);
+        }
+
+        .product-image {
+            height: 250px;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--bronze);
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--bronze);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .product-specs {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0.5rem 0;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--bronze);
+            margin: 0.5rem 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid var(--bronze);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+
+        .add-to-cart:hover {
+            background: var(--bronze);
+            color: #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Cart Page */
+        .cart-page {
+            padding: 2rem 0;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto auto;
+            gap: 1rem;
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .cart-item img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .cart-item-details h3 {
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--bronze);
+            font-weight: bold;
+        }
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: var(--bg-dark);
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .quantity-btn:hover {
+            background: var(--bronze);
+            color: #000;
+        }
+
+        .cart-quantity input {
+            width: 50px;
+            text-align: center;
+            background: var(--bg-dark);
+            border: none;
+            color: #fff;
+            padding: 0.3rem;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-row.total {
+            border-bottom: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--bronze);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            color: var(--bronze);
+            margin-bottom: 1rem;
+        }
+
+        /* Product Detail */
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .product-detail-image {
+            background: #2a2a2a;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .product-detail-image img {
+            max-width: 100%;
+            max-height: 400px;
+        }
+
+        .product-detail-info h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-detail-price {
+            font-size: 2rem;
+            color: var(--bronze);
+            margin: 1rem 0;
+        }
+
+        .product-detail-specs {
+            margin: 2rem 0;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border-radius: 5px;
+        }
+
+        .spec-row {
+            display: flex;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .spec-label {
+            width: 150px;
+            color: var(--text-muted);
+        }
+
+        .spec-value {
+            font-weight: 600;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .quantity-selector button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--bg-dark);
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .quantity-selector input {
+            width: 80px;
+            text-align: center;
+            padding: 0.5rem;
+            background: var(--bg-dark);
+            border: none;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bronze);
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            animation: slideIn 0.3s ease;
+            z-index: 2000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-light);
+            padding: 3rem 5% 1rem;
+            border-top: 3px solid var(--bronze);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--bronze);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--bronze);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .product-detail {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .cart-item img {
+                width: 150px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" onclick="showPage('home')">
+            COPPER<span>PENNY</span>
+        </div>
+        <div class="nav-links">
+            <a onclick="showPage('home')" class="active">Home</a>
+            <a onclick="showPage('shop')">Collections</a>
+            <a onclick="showPage('about')">About</a>
+            <a onclick="showPage('contact')">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="showPage('cart')">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="app">
+        <!-- Dynamic content will be loaded here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>COPPER PENNY</h3>
+                <p>Living Metal Timepieces<br>Est. 2023</p>
+            </div>
+            <div class="footer-section">
+                <h3>Collections</h3>
+                <ul>
+                    <li><a onclick="showPage('shop', 'heritage')">Heritage Edition</a></li>
+                    <li><a onclick="showPage('shop', 'diver')">Deep Sea Diver</a></li>
+                    <li><a onclick="showPage('shop', 'limited')">Limited Editions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a onclick="showPage('contact')">Contact Us</a></li>
+                    <li><a onclick="showPage('shipping')">Shipping Info</a></li>
+                    <li><a onclick="showPage('returns')">Returns</a></li>
+                    <li><a onclick="showPage('care')">Care Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2023 Copper Penny Timepieces. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" style="display: none;" class="toast"></div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "The Field Officer - Heritage Edition",
+                category: "heritage",
+                price: 499,
+                image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                specs: {
+                    "Case Size": "38mm",
+                    "Case Material": "CuSn8 Bronze",
+                    "Movement": "Miyota 9015 Automatic",
+                    "Water Resistance": "5ATM (50m)",
+                    "Crystal": "Sapphire",
+                    "Lug Width": "20mm",
+                    "Thickness": "10.5mm"
+                },
+                description: "A classic field watch with modern bronze durability. Features a 38mm CuSn8 bronze case, sapphire crystal, and Miyota 9015 automatic movement.",
+                stock: 15
+            },
+            {
+                id: 2,
+                name: "The Abyss - Deep Sea Diver",
+                category: "diver",
+                price: 699,
+                image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                specs: {
+                    "Case Size": "42mm",
+                    "Case Material": "CuSn8 Bronze",
+                    "Movement": "Miyota 9015 Automatic",
+                    "Water Resistance": "20ATM (200m)",
+                    "Crystal": "Sapphire",
+                    "Bezel": "Unidirectional Ceramic",
+                    "Lug Width": "22mm"
+                },
+                description: "Professional dive watch built for adventure. 42mm CuSn8 bronze case, 200m water resistance, screw-down crown, and ceramic bezel insert.",
+                stock: 10
+            },
+            {
+                id: 3,
+                name: "The Patina King - Limited Edition",
+                category: "limited",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1614164185128-5c9a7a6e8533?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                specs: {
+                    "Case Size": "40mm",
+                    "Case Material": "CuSn8 Bronze",
+                    "Movement": "Miyota 9015 Automatic",
+                    "Water Resistance": "10ATM",
+                    "Limited Edition": "100 pieces",
+                    "Special": "Heat-treated hands"
+                },
+                description: "Limited edition of 100 pieces. Features heat-treated bronze hands, aged Super-LumiNova, and exhibition caseback.",
+                stock: 3
+            },
+            {
+                id: 4,
+                name: "The Navigator - GMT",
+                category: "heritage",
+                price: 799,
+                image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                specs: {
+                    "Case Size": "40mm",
+                    "Case Material": "CuSn8 Bronze",
+                    "Movement": "Miyota 9075 GMT",
+                    "Water Resistance": "10ATM",
+                    "GMT Function": "Independent 24h hand"
+                },
+                description: "Dual time zone functionality in a classic bronze case. Perfect for travelers.",
+                stock: 8
+            }
+        ];
+
+        // Cart Data
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Add to cart
+        function addToCart(productId, quantity = 1) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: quantity
+                });
+            }
+            
+            saveCart();
+            showToast(`${product.name} added to cart!`);
+            
+            // Update cart page if open
+            if (currentPage === 'cart') {
+                showPage('cart');
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            showPage('cart');
+            showToast('Item removed from cart');
+        }
+
+        // Update cart quantity
+        function updateCartQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                    showPage('cart');
+                }
+            }
+        }
+
+        // Get cart total
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        // Current page
+        let currentPage = 'home';
+        let currentProduct = null;
+
+        // Show page
+        function showPage(page, filter = null) {
+            currentPage = page;
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.textContent.toLowerCase().includes(page)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Load page content
+            const app = document.getElementById('app');
+            
+            switch(page) {
+                case 'home':
+                    app.innerHTML = renderHome();
+                    break;
+                case 'shop':
+                    app.innerHTML = renderShop(filter);
+                    break;
+                case 'product':
+                    if (currentProduct) {
+                        app.innerHTML = renderProductDetail(currentProduct);
+                    }
+                    break;
+                case 'cart':
+                    app.innerHTML = renderCart();
+                    break;
+                case 'about':
+                    app.innerHTML = renderAbout();
+                    break;
+                case 'contact':
+                    app.innerHTML = renderContact();
+                    break;
+                case 'care':
+                    app.innerHTML = renderCareGuide();
+                    break;
+                case 'shipping':
+                    app.innerHTML = renderShipping();
+                    break;
+                case 'returns':
+                    app.innerHTML = renderReturns();
+                    break;
+                default:
+                    app.innerHTML = renderHome();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Render Home Page
+        function renderHome() {
+            return `
+                <section class="hero">
+                    <div>
+                        <h1>Living Metal.<br>Timeless Stories.</h1>
+                        <p>CuSn8 Bronze watches that age uniquely with you.</p>
+                        <div>
+                            <button class="btn btn-primary" onclick="showPage('shop')">Shop Collection</button>
+                            <button class="btn btn-outline" onclick="showPage('about')">Discover More</button>
+                        </div>
+                    </div>
+                </section>
+                
+                <div class="container">
+                    <h2 class="section-title">Featured Timepieces</h2>
+                    <div class="products-grid">
+                        ${products.slice(0, 3).map(product => `
+                            <div class="product-card" onclick="viewProduct(${product.id})">
+                                <div class="product-image">
+                                    <span class="product-badge">${product.category === 'limited' ? 'Limited' : 'New'}</span>
+                                    <img src="${product.image}" alt="${product.name}">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)} Edition</div>
+                                    <h3 class="product-title">${product.name}</h3>
+                                    <div class="product-specs">
+                                        <span>${product.specs["Case Size"]}</span>
+                                        <span>•</span>
+                                        <span>CuSn8 Bronze</span>
+                                    </div>
+                                    <div class="product-price">$${product.price}</div>
+                                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Shop Page
+        function renderShop(filter = null) {
+            const filteredProducts = filter ? products.filter(p => p.category === filter) : products;
+            
+            return `
+                <div class="container">
+                    <h1>Our Collections</h1>
+                    
+                    <div style="display: flex; gap: 1rem; margin: 2rem 0;">
+                        <button class="btn ${!filter ? 'btn-primary' : 'btn-outline'}" onclick="showPage('shop')">All</button>
+                        <button class="btn ${filter === 'heritage' ? 'btn-primary' : 'btn-outline'}" onclick="showPage('shop', 'heritage')">Heritage</button>
+                        <button class="btn ${filter === 'diver' ? 'btn-primary' : 'btn-outline'}" onclick="showPage('shop', 'diver')">Diver</button>
+                        <button class="btn ${filter === 'limited' ? 'btn-primary' : 'btn-outline'}" onclick="showPage('shop', 'limited')">Limited</button>
+                    </div>
+                    
+                    <div class="products-grid">
+                        ${filteredProducts.map(product => `
+                            <div class="product-card" onclick="viewProduct(${product.id})">
+                                <div class="product-image">
+                                    ${product.stock < 5 ? '<span class="product-badge">Low Stock</span>' : ''}
+                                    <img src="${product.image}" alt="${product.name}">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)} Edition</div>
+                                    <h3 class="product-title">${product.name}</h3>
+                                    <div class="product-specs">
+                                        <span>${product.specs["Case Size"]}</span>
+                                        <span>•</span>
+                                        <span>${product.specs["Water Resistance"] || '5ATM'}</span>
+                                    </div>
+                                    <div class="product-price">$${product.price}</div>
+                                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">Add to Cart</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // View product detail
+        function viewProduct(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            showPage('product');
+        }
+
+        // Render Product Detail
+        function renderProductDetail(product) {
+            return `
+                <div class="container">
+                    <div class="product-detail">
+                        <div class="product-detail-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        
+                        <div class="product-detail-info">
+                            <h1>${product.name}</h1>
+                            <div class="product-detail-price">$${product.price}</div>
+                            <p>${product.description}</p>
+                            
+                            <div class="product-detail-specs">
+                                <h3>Specifications</h3>
+                                ${Object.entries(product.specs).map(([key, value]) => `
+                                    <div class="spec-row">
+                                        <span class="spec-label">${key}</span>
+                                        <span class="spec-value">${value}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div class="quantity-selector">
+                                <button onclick="changeQuantity(-1)">-</button>
+                                <input type="number" id="detailQuantity" value="1" min="1" max="${product.stock}">
+                                <button onclick="changeQuantity(1)">+</button>
+                            </div>
+                            
+                            <button class="btn btn-primary" style="width: 100%;" onclick="addToCart(${product.id}, parseInt(document.getElementById('detailQuantity').value))">
+                                Add to Cart - $${product.price}
+                            </button>
+                            
+                            <p style="margin-top: 1rem; color: var(--text-muted);">
+                                ${product.stock} units in stock
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Change quantity in detail page
+        function changeQuantity(delta) {
+            const input = document.getElementById('detailQuantity');
+            let value = parseInt(input.value) + delta;
+            const max = parseInt(input.max);
+            if (value >= 1 && value <= max) {
+                input.value = value;
+            }
+        }
+
+        // Render Cart Page
+        function renderCart() {
+            if (cart.length === 0) {
+                return `
+                    <div class="container">
+                        <div class="empty-cart">
+                            <i class="🛒" style="font-size: 4rem;">🛒</i>
+                            <h2>Your cart is empty</h2>
+                            <p>Looks like you haven't added any watches to your collection yet.</p>
+                            <button class="btn btn-primary" onclick="showPage('shop')">Continue Shopping</button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            const total = getCartTotal();
+            
+            return `
+                <div class="container cart-page">
+                    <h1>Shopping Cart</h1>
+                    
+                    <div style="margin: 2rem 0;">
+                        ${cart.map(item => {
+                            const product = products.find(p => p.id === item.id);
+                            return `
+                                <div class="cart-item">
+                                    <img src="${item.image}" alt="${item.name}">
+                                    <div class="cart-item-details">
+                                        <h3>${item.name}</h3>
+                                        <div class="cart-item-price">$${item.price}</div>
+                                    </div>
+                                    <div class="cart-quantity">
+                                        <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, -1)">-</button>
+                                        <input type="text" value="${item.quantity}" readonly>
+                                        <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, 1)">+</button>
+                                    </div>
+                                    <div style="font-weight: bold; color: var(--bronze);">$${item.price * item.quantity}</div>
+                                    <button class="remove-item" onclick="removeFromCart(${item.id})">✕</button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>$${total}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span>Free</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>$${total}</span>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; margin: 1rem 0;" onclick="checkout()">
+                            Proceed to Checkout
+                        </button>
+                        
+                        <button class="btn btn-outline" style="width: 100%;" onclick="showPage('shop')">
+                            Continue Shopping
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Checkout function
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty');
+                return;
+            }
+            
+            const total = getCartTotal();
+            showToast(`Order placed! Total: $${total}. Thank you for shopping with Copper Penny!`);
+            cart = [];
+            saveCart();
+            showPage('home');
+        }
+
+        // Render About Page
+        function renderAbout() {
+            return `
+                <div class="container">
+                    <h1>The Living Metal Philosophy</h1>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 3rem 0;">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1533130061792-64b345e4a833?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                                 alt="Bronze Watch" style="width: 100%; border-radius: 10px;">
+                        </div>
+                        
+                        <div>
+                            <h2 style="color: var(--bronze); margin-bottom: 1rem;">Our Story</h2>
+                            <p style="margin-bottom: 1rem; color: var(--text-muted);">
+                                At Copper Penny, we believe a watch should tell more than time. It should tell your story. 
+                                Our CuSn8 bronze cases are engineered to develop a unique patina over time, reacting to your 
+                                skin, your environment, your adventures.
+                            </p>
+                            <p style="margin-bottom: 1rem; color: var(--text-muted);">
+                                Each watch is a blank canvas. Every scratch, every mark becomes part of its character. 
+                                No two Copper Penny watches will ever look the same.
+                            </p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem;">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 2rem; color: var(--bronze);">100%</div>
+                                    <div style="color: var(--text-muted);">CuSn8 Bronze</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 2rem; color: var(--bronze);">5 Year</div>
+                                    <div style="color: var(--text-muted);">Warranty</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 2rem; color: var(--bronze);">24/7</div>
+                                    <div style="color: var(--text-muted);">Support</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Contact Page
+        function renderContact() {
+            return `
+                <div class="container">
+                    <h1>Contact Us</h1>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 3rem 0;">
+                        <div>
+                            <h2 style="color: var(--bronze); margin-bottom: 1rem;">Get in Touch</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                                Have questions about our watches? Need help with your order? We're here to help.
+                            </p>
+                            
+                            <form id="contactForm" onsubmit="submitContact(event)">
+                                <div style="margin-bottom: 1rem;">
+                                    <input type="text" placeholder="Your Name" required 
+                                           style="width: 100%; padding: 1rem; background: var(--bg-light); border: 1px solid var(--border); color: #fff; border-radius: 5px;">
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <input type="email" placeholder="Your Email" required 
+                                           style="width: 100%; padding: 1rem; background: var(--bg-light); border: 1px solid var(--border); color: #fff; border-radius: 5px;">
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <input type="text" placeholder="Subject" 
+                                           style="width: 100%; padding: 1rem; background: var(--bg-light); border: 1px solid var(--border); color: #fff; border-radius: 5px;">
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <textarea placeholder="Your Message" rows="5" required 
+                                              style="width: 100%; padding: 1rem; background: var(--bg-light); border: 1px solid var(--border); color: #fff; border-radius: 5px;"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                            </form>
+                        </div>
+                        
+                        <div>
+                            <h2 style="color: var(--bronze); margin-bottom: 1rem;">Visit Us</h2>
+                            
+                            <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px;">
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="color: var(--bronze); margin-bottom: 0.5rem;">📍 Address</h3>
+                                    <p style="color: var(--text-muted);">123 Horology Lane<br>Watch City, WC 12345<br>United States</p>
+                                </div>
+                                
+                                <div style="margin-bottom: 2rem;">
+                                    <h3 style="color: var(--bronze); margin-bottom: 0.5rem;">📞 Phone</h3>
+                                    <p style="color: var(--text-muted);">+1 (555) 123-4567</p>
+                                </div>
+                                
+                                <div>
+                                    <h3 style="color: var(--bronze); margin-bottom: 0.5rem;">✉️ Email</h3>
+                                    <p style="color: var(--text-muted);">info@copperpenny.com<br>support@copperpenny.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Submit contact form
+        function submitContact(event) {
+            event.preventDefault();
+            showToast('Message sent! We\'ll get back to you soon.');
+            event.target.reset();
+        }
+
+        // Render Care Guide
+        function renderCareGuide() {
+            return `
+                <div class="container">
+                    <h1>Bronze Care Guide</h1>
+                    
+                    <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px; margin: 2rem 0;">
+                        <h2 style="color: var(--bronze); margin-bottom: 1rem;">Understanding Patina</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                            Your Copper Penny watch will develop a unique patina over time. This is normal and desired. 
+                            The patina protects the bronze and gives your watch its own character.
+                        </p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+                        <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px;">
+                            <h3 style="color: var(--bronze); margin-bottom: 1rem;">Do's ✅</h3>
+                            <ul style="color: var(--text-muted); list-style: none;">
+                                <li style="margin-bottom: 0.5rem;">✓ Rinse with fresh water after saltwater exposure</li>
+                                <li style="margin-bottom: 0.5rem;">✓ Wipe with soft microfiber cloth</li>
+                                <li style="margin-bottom: 0.5rem;">✓ Store in dry place when not worn</li>
+                                <li style="margin-bottom: 0.5rem;">✓ Embrace the natural patina development</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px;">
+                            <h3 style="color: var(--bronze); margin-bottom: 1rem;">Don'ts ❌</h3>
+                            <ul style="color: var(--text-muted); list-style: none;">
+                                <li style="margin-bottom: 0.5rem;">✗ Use harsh chemicals or cleaners</li>
+                                <li style="margin-bottom: 0.5rem;">✗ Polish aggressively to remove patina</li>
+                                <li style="margin-bottom: 0.5rem;">✗ Wear in hot tubs or showers</li>
+                                <li style="margin-bottom: 0.5rem;">✗ Store in humid environments</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px; margin-top: 2rem;">
+                        <h3 style="color: var(--bronze); margin-bottom: 1rem;">Cleaning Instructions</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                            If you want to lighten the patina:
+                        </p>
+                        <ol style="color: var(--text-muted); margin-left: 1.5rem;">
+                            <li style="margin-bottom: 0.5rem;">Mix mild soap with warm water</li>
+                            <li style="margin-bottom: 0.5rem;">Use soft toothbrush for crevices</li>
+                            <li style="margin-bottom: 0.5rem;">Rinse thoroughly with fresh water</li>
+                            <li style="margin-bottom: 0.5rem;">Dry completely with soft cloth</li>
+                        </ol>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Shipping Info
+        function renderShipping() {
+            return `
+                <div class="container">
+                    <h1>Shipping Information</h1>
+                    
+                    <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px; margin: 2rem 0;">
+                        <h2 style="color: var(--bronze); margin-bottom: 1rem;">Shipping Options</h2>
+                        
+                        <table style="width: 100%; color: var(--text-muted);">
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <th style="padding: 1rem; text-align: left;">Method</th>
+                                <th style="padding: 1rem; text-align: left;">Time</th>
+                                <th style="padding: 1rem; text-align: left;">Cost</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem;">Standard Shipping</td>
+                                <td style="padding: 1rem;">5-7 Business Days</td>
+                                <td style="padding: 1rem;">Free</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem;">Express Shipping</td>
+                                <td style="padding: 1rem;">2-3 Business Days</td>
+                                <td style="padding: 1rem;">$15</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem;">International</td>
+                                <td style="padding: 1rem;">7-14 Business Days</td>
+                                <td style="padding: 1rem;">$25</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px;">
+                        <h3 style="color: var(--bronze); margin-bottom: 1rem;">Tracking</h3>
+                        <p style="color: var(--text-muted);">
+                            All orders receive tracking information via email once shipped.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Returns Page
+        function renderReturns() {
+            return `
+                <div class="container">
+                    <h1>Returns & Warranty</h1>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin: 2rem 0;">
+                        <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px;">
+                            <h2 style="color: var(--bronze); margin-bottom: 1rem;">30-Day Returns</h2>
+                            <p style="color: var(--text-muted);">
+                                We accept returns within 30 days of delivery. Watch must be in original condition 
+                                with all packaging and papers.
+                            </p>
+                        </div>
+                        
+                        <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px;">
+                            <h2 style="color: var(--bronze); margin-bottom: 1rem;">5-Year Warranty</h2>
+                            <p style="color: var(--text-muted);">
+                                All Copper Penny watches come with a 5-year international warranty covering 
+                                manufacturing defects and movement issues.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--bg-light); padding: 2rem; border-radius: 10px;">
+                        <h3 style="color: var(--bronze); margin-bottom: 1rem;">Return Process</h3>
+                        <ol style="color: var(--text-muted); margin-left: 1.5rem;">
+                            <li style="margin-bottom: 0.5rem;">Contact support@copperpenny.com for RMA number</li>
+                            <li style="margin-bottom: 0.5rem;">Pack watch securely in original packaging</li>
+                            <li style="margin-bottom: 0.5rem;">Ship to provided return address</li>
+                            <li style="margin-bottom: 0.5rem;">Refund processed within 5 business days of receipt</li>
+                        </ol>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize app
+        updateCartCount();
+        showPage('home');
+
+        // Make functions globally available
+        window.showPage = showPage;
+        window.addToCart = addToCart;
+        window.removeFromCart = removeFromCart;
+        window.updateCartQuantity = updateCartQuantity;
+        window.viewProduct = viewProduct;
+        window.changeQuantity = changeQuantity;
+        window.checkout = checkout;
+        window.submitContact = submitContact;
+    </script>
+</body>
+</html>
